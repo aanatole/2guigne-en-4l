@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="Carte du parcours du 4L Trophy de Biarritz à Marrakech">
+  <defs>
+    <linearGradient id="seaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7EEF6"/>
+      <stop offset="100%" stop-color="#D5E3F0"/>
+    </linearGradient>
+    <linearGradient id="desertGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E5BE"/>
+      <stop offset="100%" stop-color="#EBC87D"/>
+    </linearGradient>
+    <filter id="pinShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0E2447" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Ocean background -->
+  <rect width="640" height="520" rx="20" fill="url(#seaGrad)"/>
+
+  <!-- Subtle lat/long grid lines -->
+  <g stroke="#0E2447" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="104" x2="640" y2="104"/>
+    <line x1="0" y1="208" x2="640" y2="208"/>
+    <line x1="0" y1="312" x2="640" y2="312"/>
+    <line x1="0" y1="416" x2="640" y2="416"/>
+    <line x1="160" y1="0" x2="160" y2="520"/>
+    <line x1="320" y1="0" x2="320" y2="520"/>
+    <line x1="480" y1="0" x2="480" y2="520"/>
+  </g>
+
+  <!-- France SW landmass -->
+  <path d="M275 0 L640 0 L640 120 L515 112 L420 96 L330 84 L298 68 L286 35 Z" fill="#F3EDE2" stroke="#D5C8B2" stroke-width="1.5"/>
+
+  <!-- Iberian Peninsula (Spain & Portugal) -->
+  <path d="M165 86 L298 68 L392 92 L462 118 L435 165 L395 212 L338 244 L252 268 L195 258 L145 215 L140 142 Z" fill="#F6EFE1" stroke="#D5C8B2" stroke-width="1.5"/>
+
+  <!-- Morocco & Sahara landmass -->
+  <path d="M65 520 L92 430 L146 360 L215 292 L292 276 L378 286 L468 292 L580 315 L640 340 L640 520 Z" fill="url(#desertGrad)" stroke="#D4AF6A" stroke-width="1.5"/>
+
+  <!-- Atlas Mountain decorative ridges -->
+  <g fill="none" stroke="#C59B4D" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55">
+    <path d="M225 408 L242 390 L258 408 M252 402 L272 382 L292 402 M288 394 L308 374 L328 394"/>
+    <path d="M335 384 L355 366 L375 384 M372 378 L392 360 L412 378"/>
+  </g>
+
+  <!-- Sahara dunes accent near Merzouga -->
+  <g fill="none" stroke="#D99B26" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55">
+    <path d="M430 432 Q458 416 486 432 Q514 446 542 430"/>
+    <path d="M446 452 Q478 438 510 452 Q536 462 560 448"/>
+    <path d="M412 468 Q444 454 476 468"/>
+  </g>
+
+  <!-- Country Labels -->
+  <g font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11" letter-spacing="2.4" fill="#0E2447" fill-opacity="0.42">
+    <text x="455" y="54">FRANCE</text>
+    <text x="275" y="168">ESPAGNE</text>
+    <text x="218" y="362">MAROC</text>
+    <text x="452" y="486" fill="#9A6B16" fill-opacity="0.65">SAHARA</text>
+  </g>
+
+  <!-- Sea Labels -->
+  <g font-family="'Plus Jakarta Sans', sans-serif" font-style="italic" font-size="10.5" fill="#0E2447" fill-opacity="0.38">
+    <text x="22" y="128">Océan Atlantique</text>
+    <text x="462" y="232">Mer Méditerranée</text>
+    <text x="150" y="286" font-size="9.5">Détroit de Gibraltar</text>
+  </g>
+
+  <!-- Route Path Glow -->
+  <path d="M312 80 C295 120, 265 148, 252 184 C242 214, 240 242, 246 266 C252 288, 286 300, 326 322 C372 346, 428 378, 456 416 C408 424, 318 424, 232 414" fill="none" stroke="#F5B727" stroke-width="8" stroke-linecap="round" stroke-opacity="0.38"/>
+
+  <!-- Main Rally Route Line -->
+  <path d="M312 80 C295 120, 265 148, 252 184 C242 214, 240 242, 246 266 C252 288, 286 300, 326 322 C372 346, 428 378, 456 416 C408 424, 318 424, 232 414" fill="none" stroke="#D61A1A" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="8 6"/>
+
+  <!-- Stage 1: Biarritz -->
+  <g filter="url(#pinShadow)">
+    <circle cx="312" cy="80" r="13" fill="#0E2447" stroke="#FAF8F4" stroke-width="2.5"/>
+    <text x="312" y="84.5" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#FAF8F4">1</text>
+  </g>
+  <g transform="translate(332, 66)">
+    <rect x="0" y="0" width="110" height="28" rx="8" fill="#FAF8F4" stroke="#0E2447" stroke-opacity="0.15"/>
+    <text x="10" y="13" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#0E2447">Biarritz</text>
+    <text x="10" y="23.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="8.5" fill="#D61A1A">VILLAGE DÉPART</text>
+  </g>
+
+  <!-- Stage 2: Espagne -->
+  <g filter="url(#pinShadow)">
+    <circle cx="252" cy="184" r="12" fill="#0E2447" stroke="#FAF8F4" stroke-width="2.5"/>
+    <text x="252" y="188" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="10.5" fill="#FAF8F4">2</text>
+  </g>
+  <g transform="translate(94, 170)">
+    <rect x="0" y="0" width="144" height="26" rx="8" fill="#FAF8F4" stroke="#0E2447" stroke-opacity="0.15"/>
+    <text x="10" y="16.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="10.5" fill="#0E2447">Traversée de l'Espagne</text>
+  </g>
+
+  <!-- Stage 3: Algésiras / Gibraltar -->
+  <g filter="url(#pinShadow)">
+    <circle cx="246" cy="266" r="12" fill="#0E2447" stroke="#FAF8F4" stroke-width="2.5"/>
+    <text x="246" y="270" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="10.5" fill="#FAF8F4">3</text>
+  </g>
+  <g transform="translate(266, 251)">
+    <rect x="0" y="0" width="144" height="26" rx="8" fill="#FAF8F4" stroke="#0E2447" stroke-opacity="0.15"/>
+    <text x="10" y="16.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="10.5" fill="#0E2447">Algésiras · Ferry</text>
+  </g>
+
+  <!-- Stage 4: Pistes Marocaines -->
+  <g filter="url(#pinShadow)">
+    <circle cx="332" cy="326" r="12" fill="#0E2447" stroke="#FAF8F4" stroke-width="2.5"/>
+    <text x="332" y="330" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="10.5" fill="#FAF8F4">4</text>
+  </g>
+  <g transform="translate(352, 312)">
+    <rect x="0" y="0" width="142" height="26" rx="8" fill="#FAF8F4" stroke="#0E2447" stroke-opacity="0.15"/>
+    <text x="10" y="16.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="10.5" fill="#0E2447">Pistes du Maroc</text>
+  </g>
+
+  <!-- Stage 5: Merzouga (Gold highlight) -->
+  <g filter="url(#pinShadow)">
+    <circle cx="456" cy="416" r="13.5" fill="#F5B727" stroke="#0E2447" stroke-width="2.5"/>
+    <text x="456" y="420.5" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#0E2447">5</text>
+  </g>
+  <g transform="translate(476, 400)">
+    <rect x="0" y="0" width="136" height="32" rx="8" fill="#0E2447"/>
+    <text x="10" y="14" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="10.5" fill="#FAF8F4">Merzouga</text>
+    <text x="10" y="25.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="8.5" fill="#F5B727">DUNES &amp; DONS</text>
+  </g>
+
+  <!-- Stage 6: Marrakech (Red finish) -->
+  <g filter="url(#pinShadow)">
+    <circle cx="232" cy="414" r="14" fill="#D61A1A" stroke="#FAF8F4" stroke-width="2.5"/>
+    <text x="232" y="418.5" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#FAF8F4">6</text>
+  </g>
+  <g transform="translate(76, 398)">
+    <rect x="0" y="0" width="142" height="32" rx="8" fill="#D61A1A"/>
+    <text x="10" y="14" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#FAF8F4">Marrakech</text>
+    <text x="10" y="25.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="8.5" fill="#FDE68A">LIGNE D'ARRIVÉE</text>
+  </g>
+
+  <!-- Compass Rose (top-left) -->
+  <g transform="translate(56, 56)">
+    <circle cx="0" cy="0" r="24" fill="#FAF8F4" fill-opacity="0.92" stroke="#0E2447" stroke-opacity="0.18"/>
+    <polygon points="0,-16 4,0 0,-3 -4,0" fill="#D61A1A"/>
+    <polygon points="0,16 4,0 0,3 -4,0" fill="#0E2447"/>
+    <polygon points="16,0 0,4 3,0 0,-4" fill="#0E2447" fill-opacity="0.45"/>
+    <polygon points="-16,0 0,4 -3,0 0,-4" fill="#0E2447" fill-opacity="0.45"/>
+    <text x="0" y="-17.5" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="8" fill="#0E2447">N</text>
+  </g>
+
+  <!-- Distance Badge (bottom-left) -->
+  <g transform="translate(24, 462)">
+    <rect x="0" y="0" width="166" height="34" rx="10" fill="#0E2447"/>
+    <text x="14" y="21.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="12" fill="#FAF8F4">~6 000 km · 10 jours</text>
+  </g>
+</svg>

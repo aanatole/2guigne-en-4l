@@ -1,0 +1,102 @@
+/* ==========================================================================
+   2Guigné en 4L — Subtle Motion & Scroll-Reveal Animations
+   Progressive enhancement: content stays visible unless .js-ready is present.
+   ========================================================================== */
+
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-ready [data-reveal-delay="1"] { transition-delay: 80ms; }
+.js-ready [data-reveal-delay="2"] { transition-delay: 160ms; }
+.js-ready [data-reveal-delay="3"] { transition-delay: 240ms; }
+.js-ready [data-reveal-delay="4"] { transition-delay: 320ms; }
+
+/* Gentle warm desert halo pulse behind the hero logo */
+@keyframes desertHaloPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 0.92;
+  }
+}
+
+.hero__logo-card::before {
+  animation: desertHaloPulse 7s ease-in-out infinite;
+}
+
+/* Smooth stage panel swap */
+@keyframes stageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-panel.is-active {
+  animation: stageFadeIn var(--duration-base) var(--ease-out);
+}
+
+/* Subtle button & card micro-interactions */
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.pack-card,
+.pillar-card,
+.crew-card,
+.stat-card {
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+/* Progress bar smooth entrance */
+.progress-bar__fill,
+.budget-item__bar-fill {
+  transition: width 900ms var(--ease-out);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero__logo-card::before,
+  .stage-panel.is-active {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

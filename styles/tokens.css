@@ -1,0 +1,107 @@
+/* ==========================================================================
+   2Guigné en 4L — Design Tokens
+   Palette extracted directly from Logo4LTrophy.jpg
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --color-canvas: #FAF8F4;
+  --color-surface: #F3EDE2;
+  --color-surface-strong: #EAE1D0;
+  --color-white: #FFFFFF;
+
+  --color-red: #D61A1A;
+  --color-red-dark: #AE1313;
+  --color-red-soft: rgba(214, 26, 26, 0.1);
+
+  --color-navy: #0E2447;
+  --color-navy-light: #19386B;
+  --color-navy-deep: #091830;
+  --color-navy-soft: rgba(14, 36, 71, 0.08);
+
+  --color-gold: #F5B727;
+  --color-gold-dark: #C98E0E;
+  --color-gold-light: #FDE68A;
+  --color-gold-soft: rgba(245, 183, 39, 0.18);
+
+  --color-steel: #6E737B;
+  --color-steel-light: #9AA0A8;
+  --color-steel-soft: rgba(110, 115, 123, 0.12);
+
+  /* Text & Ink */
+  --color-ink: #0E2447;
+  --color-ink-body: #2C3748;
+  --color-ink-muted: #586270;
+  --color-ink-on-dark: #FAF8F4;
+  --color-ink-on-dark-muted: #CBD5E1;
+
+  /* Semantic */
+  --color-success: #15803D;
+  --color-success-bg: #ECFDF3;
+  --color-error: #C81E1E;
+  --color-error-bg: #FEF2F2;
+  --color-border: rgba(14, 36, 71, 0.12);
+  --color-border-strong: rgba(14, 36, 71, 0.22);
+
+  /* Typography */
+  --font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.885rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.3rem;
+  --text-2xl: clamp(1.75rem, 2.5vw, 2.25rem);
+  --text-3xl: clamp(2.25rem, 4vw, 3.25rem);
+  --text-hero: clamp(3rem, 6.2vw, 5.1rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-normal: 1.62;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --container-max: 1180px;
+  --container-pad: clamp(1rem, 4vw, 2rem);
+  --header-height: 76px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 2px 6px rgba(14, 36, 71, 0.05);
+  --shadow-sm: 0 6px 18px rgba(14, 36, 71, 0.07);
+  --shadow-md: 0 14px 34px rgba(14, 36, 71, 0.11);
+  --shadow-lg: 0 24px 56px rgba(14, 36, 71, 0.16);
+  --shadow-gold: 0 16px 42px rgba(245, 183, 39, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 520ms;
+
+  /* Z-index */
+  --z-base: 1;
+  --z-header: 100;
+  --z-drawer: 120;
+  --z-skip: 200;
+}
