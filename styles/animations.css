@@ -62,7 +62,8 @@
 .pack-card,
 .pillar-card,
 .crew-card,
-.stat-card {
+.stat-card,
+.home-nav-card {
   transition:
     transform var(--duration-base) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out),

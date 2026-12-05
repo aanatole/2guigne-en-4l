@@ -10,7 +10,14 @@ Conçu en **HTML5, CSS3 et JavaScript vanilla** (zéro dépendance, zéro étape
 
 ```text
 .
-├── index.html                   # Page principale (navigation, présentation, équipage, parcours, sponsoring, FAQ, contact)
+├── index.html                   # Accueil (hero, compte à rebours, chiffres clés, accès rapide aux rubriques)
+├── aventure.html                # L'Aventure 4L Trophy
+├── equipage.html                # L'Équipage & Notre Renault 4L
+├── parcours.html                # Le Parcours interactif en 6 étapes & carte illustrée
+├── solidarite.html              # Mission solidaire (Enfants du Désert & Croix-Rouge française)
+├── sponsoring.html              # Budget, zones de la 4L, packs sponsors & partenaires
+├── faq.html                     # Questions fréquentes (accordéon)
+├── contact.html                 # Contact & formulaire de soutien (pré-remplissage ?pack=...)
 ├── 404.html                     # Page d'erreur 404 personnalisée
 ├── assets/
 │   ├── logo-4l.jpg              # Logo officiel de l'équipage « 2Guigné en 4L »
@@ -36,18 +43,18 @@ Conçu en **HTML5, CSS3 et JavaScript vanilla** (zéro dépendance, zéro étape
 Toutes les modifications se font directement dans les fichiers statiques, sans compilation :
 
 1. **Prénoms, écoles, rôles et présentation de l'équipage**
-   - Ouvrez `index.html` et recherchez la section `#equipage` (L'Équipage & Notre 4L).
+   - Ouvrez `equipage.html`.
    - Remplacez les textes de présentation des deux équipiers ainsi que les caractéristiques de votre Renault 4L.
 
 2. **Photos de l'équipage et de la 4L**
    - Ajoutez vos images dans le dossier `assets/` (privilégiez des fichiers optimisés en `.jpg` ou `.webp`, idéalement < 300 Ko).
-   - Référencez-les dans `index.html` avec des **chemins relatifs** commençant par `./assets/...` (par exemple `./assets/equipage.jpg`) afin que le site fonctionne aussi bien sur `https://<utilisateur>.github.io/<depot>/` que sur un nom de domaine personnalisé.
+   - Référencez-les dans vos pages HTML avec des **chemins relatifs** commençant par `./assets/...` (par exemple `./assets/equipage.jpg`) afin que le site fonctionne aussi bien sur `https://<utilisateur>.github.io/<depot>/` que sur un nom de domaine personnalisé.
 
 3. **Adresse e-mail, téléphone et réseaux sociaux**
-   - Dans `index.html` (section `#contact` et pied de page `<footer>`) ainsi que dans `scripts/main.js` (configuration `mailto:` du formulaire), remplacez l'adresse e-mail de contact et les liens Instagram / LinkedIn / Facebook / cagnotte par les vôtres.
+   - Dans `contact.html` (et le pied de page `<footer>` des pages HTML) ainsi que dans `scripts/main.js` (configuration `mailto:` du formulaire), remplacez l'adresse e-mail de contact et les liens Instagram / LinkedIn / Facebook / cagnotte par les vôtres.
 
 4. **Budget, jauge de financement et partenaires**
-   - Mettez à jour les montants collectés, les paliers de sponsoring et les logos/noms de vos partenaires dans la section `#sponsoring` de `index.html`.
+   - Mettez à jour les montants collectés, les paliers de sponsoring et les logos/noms de vos partenaires dans `sponsoring.html`.
 
 5. **Date du compte à rebours**
    - Modifiez la date cible du départ du 4L Trophy dans `scripts/main.js`.

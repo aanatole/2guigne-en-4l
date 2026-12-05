@@ -1,5 +1,5 @@
 /**
- * 2Guigné en 4L — Main Frontend Script
+ * 2Guigné en 4L — Main Frontend Script (Multi-page)
  * Zero-dependency vanilla ES6+ for GitHub Pages static hosting.
  */
 
@@ -20,13 +20,13 @@
   const navToggle = document.getElementById('nav-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
 
-  const updateHeaderScroll = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 24);
-  };
-
-  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-  updateHeaderScroll();
+  if (header) {
+    const updateHeaderScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+    updateHeaderScroll();
+  }
 
   const setDrawerOpen = (open) => {
     if (!navToggle || !mobileDrawer) return;
@@ -65,38 +65,38 @@
   }
 
   /* ==========================================================================
-     2. Active Navigation Link Highlighting on Scroll
+     2. Per-Page Active Navigation Sync
      ========================================================================== */
-  const navLinks = Array.from(document.querySelectorAll('.site-nav__link'));
-  const observedSections = navLinks
-    .map((link) => {
-      const id = link.getAttribute('href');
-      return id && id.startsWith('#') ? document.querySelector(id) : null;
-    })
-    .filter(Boolean);
+  const currentFile = (() => {
+    const raw = window.location.pathname.split('/').pop();
+    return raw && raw.length > 0 ? raw : 'index.html';
+  })();
 
-  if (observedSections.length > 0 && 'IntersectionObserver' in window) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const activeId = `#${entry.target.id}`;
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('href') === activeId);
-          });
-        });
-      },
-      {
-        rootMargin: '-25% 0px -60% 0px',
-        threshold: 0
-      }
+  const syncActiveLinks = (selector) => {
+    const links = Array.from(document.querySelectorAll(selector));
+    if (links.length === 0) return;
+
+    const alreadyMarked = links.some(
+      (link) => link.getAttribute('aria-current') === 'page' || link.classList.contains('is-active')
     );
+    if (alreadyMarked) return;
 
-    observedSections.forEach((section) => navObserver.observe(section));
-  }
+    links.forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      const targetFile = href.split('#')[0].split('?')[0].split('/').pop();
+      const isMatch = targetFile === currentFile;
+      link.classList.toggle('is-active', isMatch);
+      if (isMatch) {
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+  };
+
+  syncActiveLinks('.site-nav__link');
+  syncActiveLinks('.mobile-drawer__link');
 
   /* ==========================================================================
-     3. Live Countdown to February 2027 4L Trophy Departure
+     3. Live Countdown to February 2027 4L Trophy Departure (index.html)
      ========================================================================== */
   const cdDays = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
@@ -106,7 +106,6 @@
 
   if (cdDays && cdHours && cdMinutes && cdSeconds) {
     const targetTime = new Date(DEPARTURE_ISO).getTime();
-
     const pad2 = (num) => String(num).padStart(2, '0');
 
     const renderCountdown = () => {
@@ -155,7 +154,7 @@
           });
         },
         {
-          rootMargin: '0px 0px -8% 0px',
+          rootMargin: '0px 0px -6% 0px',
           threshold: 0.05
         }
       );
@@ -167,27 +166,27 @@
   }
 
   /* ==========================================================================
-     5. Interactive 6-Stage Route Switcher
+     5. Interactive 6-Stage Route Switcher (parcours.html)
      ========================================================================== */
   const stageTabs = Array.from(document.querySelectorAll('.stage-tab[data-stage]'));
   const stagePanels = Array.from(document.querySelectorAll('.stage-panel[data-stage-panel]'));
 
-  const activateStage = (stageId) => {
-    stageTabs.forEach((tab) => {
-      const isMatch = tab.dataset.stage === stageId;
-      tab.classList.toggle('is-active', isMatch);
-      tab.setAttribute('aria-selected', String(isMatch));
-      tab.tabIndex = isMatch ? 0 : -1;
-    });
-
-    stagePanels.forEach((panel) => {
-      const isMatch = panel.dataset.stagePanel === stageId;
-      panel.classList.toggle('is-active', isMatch);
-      panel.hidden = !isMatch;
-    });
-  };
-
   if (stageTabs.length > 0 && stagePanels.length > 0) {
+    const activateStage = (stageId) => {
+      stageTabs.forEach((tab) => {
+        const isMatch = tab.dataset.stage === stageId;
+        tab.classList.toggle('is-active', isMatch);
+        tab.setAttribute('aria-selected', String(isMatch));
+        tab.tabIndex = isMatch ? 0 : -1;
+      });
+
+      stagePanels.forEach((panel) => {
+        const isMatch = panel.dataset.stagePanel === stageId;
+        panel.classList.toggle('is-active', isMatch);
+        panel.hidden = !isMatch;
+      });
+    };
+
     stageTabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activateStage(tab.dataset.stage));
 
@@ -204,130 +203,133 @@
   }
 
   /* ==========================================================================
-     6. Interactive Sponsor Zones, Pack Cards & Form Pre-fill
+     6. Interactive Sponsor Zones & Pack Cards (sponsoring.html)
      ========================================================================== */
-  const ZONE_DESCRIPTIONS = {
-    hayon:
-      '<strong>Zone Hayon / lunette arrière — Pack Supporteur (150 €) :</strong> Idéal pour les artisans, commerçants et soutiens locaux visibles dans le trafic et aux bivouacs.',
-    ailes:
-      '<strong>Zone Ailes avant ou arrière — Pack Bronze (400 €) :</strong> Encart 20 × 15 cm bien visible de profil sur toute la traversée France–Espagne–Maroc.',
-    portieres:
-      '<strong>Zone Portières latérales — Pack Argent (800 €) :</strong> Grand format 35 × 25 cm des deux côtés de la 4L, parfait pour les photos d\'action sur la piste.',
-    capot:
-      '<strong>Zone Capot moteur — Pack Or (1 500 €) :</strong> Visibilité premium sur le capot avant, la zone la plus photographiée du raid (départ, dunes et arrivée).',
-    principal:
-      '<strong>Flocage Principal — Partenaire Principal (2 500 €+) :</strong> Capot intégral, toit et portières aux couleurs de votre marque pour un impact maximal.'
-  };
-
   const zonePills = Array.from(document.querySelectorAll('.zone-pill[data-zone]'));
   const packCards = Array.from(document.querySelectorAll('.pack-card[data-zone]'));
   const zoneInfo = document.getElementById('zone-info');
-  const sponsorSelect = document.getElementById('sponsor-pack');
-  const contactSection = document.getElementById('contact');
-  const contactNameInput = document.getElementById('contact-name');
 
-  const selectZone = (zoneKey) => {
-    if (!zoneKey) return;
+  if (zonePills.length > 0 || packCards.length > 0) {
+    const ZONE_DESCRIPTIONS = {
+      hayon:
+        '<strong>Zone Hayon / lunette arrière — Pack Supporteur (150 €) :</strong> Idéal pour les artisans, commerçants et soutiens locaux visibles dans le trafic et aux bivouacs.',
+      ailes:
+        '<strong>Zone Ailes avant ou arrière — Pack Bronze (400 €) :</strong> Encart 20 × 15 cm bien visible de profil sur toute la traversée France–Espagne–Maroc.',
+      portieres:
+        '<strong>Zone Portières latérales — Pack Argent (800 €) :</strong> Grand format 35 × 25 cm des deux côtés de la 4L, parfait pour les photos d\'action sur la piste.',
+      capot:
+        '<strong>Zone Capot moteur — Pack Or (1 500 €) :</strong> Visibilité premium sur le capot avant, la zone la plus photographiée du raid (départ, dunes et arrivée).',
+      principal:
+        '<strong>Flocage Principal — Partenaire Principal (2 500 €+) :</strong> Capot intégral, toit et portières aux couleurs de votre marque pour un impact maximal.'
+    };
+
+    const selectZone = (zoneKey) => {
+      if (!zoneKey) return;
+
+      zonePills.forEach((pill) => {
+        pill.classList.toggle('is-active', pill.dataset.zone === zoneKey);
+      });
+
+      packCards.forEach((card) => {
+        card.classList.toggle('is-active', card.dataset.zone === zoneKey);
+      });
+
+      if (zoneInfo && ZONE_DESCRIPTIONS[zoneKey]) {
+        zoneInfo.innerHTML = ZONE_DESCRIPTIONS[zoneKey];
+      }
+    };
 
     zonePills.forEach((pill) => {
-      pill.classList.toggle('is-active', pill.dataset.zone === zoneKey);
+      pill.addEventListener('click', () => selectZone(pill.dataset.zone));
     });
 
     packCards.forEach((card) => {
-      card.classList.toggle('is-active', card.dataset.zone === zoneKey);
+      card.addEventListener('click', (event) => {
+        if (event.target.closest('a, button')) return;
+        selectZone(card.dataset.zone);
+      });
     });
-
-    if (zoneInfo && ZONE_DESCRIPTIONS[zoneKey]) {
-      zoneInfo.innerHTML = ZONE_DESCRIPTIONS[zoneKey];
-    }
-  };
-
-  zonePills.forEach((pill) => {
-    pill.addEventListener('click', () => selectZone(pill.dataset.zone));
-  });
-
-  packCards.forEach((card) => {
-    card.addEventListener('click', (event) => {
-      if (event.target.closest('button')) return;
-      selectZone(card.dataset.zone);
-    });
-  });
-
-  document.querySelectorAll('[data-select-pack]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const packName = button.dataset.selectPack;
-      const zoneKey = button.dataset.zone;
-
-      if (zoneKey) selectZone(zoneKey);
-
-      if (sponsorSelect && packName) {
-        const optionExists = Array.from(sponsorSelect.options).some(
-          (opt) => opt.value === packName
-        );
-        if (optionExists) {
-          sponsorSelect.value = packName;
-        }
-      }
-
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      window.setTimeout(() => {
-        if (contactNameInput) {
-          contactNameInput.focus({ preventScroll: true });
-        }
-      }, 450);
-    });
-  });
+  }
 
   /* ==========================================================================
-     7. FAQ Accordion
+     7. FAQ Accordion (faq.html)
      ========================================================================== */
   const faqItems = Array.from(document.querySelectorAll('.faq-item'));
 
-  faqItems.forEach((item) => {
-    const trigger = item.querySelector('.faq-trigger');
-    if (!trigger) return;
+  if (faqItems.length > 0) {
+    faqItems.forEach((item) => {
+      const trigger = item.querySelector('.faq-trigger');
+      if (!trigger) return;
 
-    trigger.addEventListener('click', () => {
-      const willOpen = !item.classList.contains('is-open');
+      trigger.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
 
-      faqItems.forEach((other) => {
-        if (other === item) return;
-        other.classList.remove('is-open');
-        const otherTrigger = other.querySelector('.faq-trigger');
-        if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+        faqItems.forEach((other) => {
+          if (other === item) return;
+          other.classList.remove('is-open');
+          const otherTrigger = other.querySelector('.faq-trigger');
+          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+        });
+
+        item.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', String(willOpen));
       });
-
-      item.classList.toggle('is-open', willOpen);
-      trigger.setAttribute('aria-expanded', String(willOpen));
     });
-  });
+  }
 
   /* ==========================================================================
-     8. Contact Form Validation, Mailto & Copy-to-Clipboard UX
+     8. Contact Form Pre-fill (?pack=...), Validation, Mailto & Copy (contact.html)
      ========================================================================== */
   const contactForm = document.getElementById('contact-form');
+  const packSelect = document.getElementById('pack');
   const formFeedback = document.getElementById('form-feedback');
   const mailtoLink = document.getElementById('mailto-link');
   const copySummaryBtn = document.getElementById('copy-summary-btn');
   const copyStatus = document.getElementById('copy-status');
 
-  let latestSummaryText = '';
+  // Pre-select pack from URL query string (?pack=or, ?pack=argent, etc.)
+  if (packSelect) {
+    const params = new URLSearchParams(window.location.search);
+    const requestedPack = (params.get('pack') || '').trim().toLowerCase();
 
-  const setFieldError = (inputId, errorId, message) => {
-    const input = document.getElementById(inputId);
-    const errorEl = document.getElementById(errorId);
-    const group = input ? input.closest('.form-group') : null;
+    if (requestedPack) {
+      const matchedOption = Array.from(packSelect.options).find(
+        (opt) =>
+          opt.value.toLowerCase() === requestedPack ||
+          opt.text.toLowerCase().includes(requestedPack)
+      );
 
-    if (group) group.classList.toggle('has-error', Boolean(message));
-    if (errorEl) errorEl.textContent = message || '';
-  };
+      if (matchedOption) {
+        packSelect.value = matchedOption.value;
+        packSelect.classList.add('is-highlighted');
 
-  const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        if (contactForm) {
+          window.setTimeout(() => {
+            contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 150);
+        }
+      }
+    }
+
+    packSelect.addEventListener('change', () => {
+      packSelect.classList.remove('is-highlighted');
+    });
+  }
 
   if (contactForm) {
+    let latestSummaryText = '';
+
+    const setFieldError = (inputId, errorId, message) => {
+      const input = document.getElementById(inputId);
+      const errorEl = document.getElementById(errorId);
+      const group = input ? input.closest('.form-group') : null;
+
+      if (group) group.classList.toggle('has-error', Boolean(message));
+      if (errorEl) errorEl.textContent = message || '';
+    };
+
+    const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
     ['contact-name', 'contact-email', 'contact-message'].forEach((id) => {
       const field = document.getElementById(id);
       if (!field) return;
@@ -343,7 +345,9 @@
       const name = (document.getElementById('contact-name')?.value || '').trim();
       const company = (document.getElementById('contact-company')?.value || '').trim();
       const email = (document.getElementById('contact-email')?.value || '').trim();
-      const pack = (document.getElementById('sponsor-pack')?.value || '').trim();
+      const packLabel = packSelect
+        ? packSelect.options[packSelect.selectedIndex]?.text || packSelect.value
+        : 'Partenariat';
       const message = (document.getElementById('contact-message')?.value || '').trim();
 
       let valid = true;
@@ -380,14 +384,14 @@
         return;
       }
 
-      const subject = `[2Guigné en 4L] ${pack} — ${company || name}`;
+      const subject = `[2Guigné en 4L] ${packLabel} — ${company || name}`;
       const bodyLines = [
         'Bonjour l\'équipage 2Guigné en 4L,',
         '',
         `Nom : ${name}`,
         company ? `Entreprise / Organisation : ${company}` : null,
         `Email : ${email}`,
-        `Intérêt / Pack : ${pack}`,
+        `Intérêt / Pack : ${packLabel}`,
         '',
         'Message :',
         message
@@ -407,39 +411,39 @@
         formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     });
-  }
 
-  if (copySummaryBtn) {
-    copySummaryBtn.addEventListener('click', async () => {
-      if (!latestSummaryText) return;
+    if (copySummaryBtn) {
+      copySummaryBtn.addEventListener('click', async () => {
+        if (!latestSummaryText) return;
 
-      const showCopied = (ok) => {
-        if (!copyStatus) return;
-        copyStatus.textContent = ok
-          ? 'Récapitulatif copié dans le presse-papiers !'
-          : 'Copie impossible sur ce navigateur — utilisez le bouton messagerie.';
-      };
+        const showCopied = (ok) => {
+          if (!copyStatus) return;
+          copyStatus.textContent = ok
+            ? 'Récapitulatif copié dans le presse-papiers !'
+            : 'Copie impossible sur ce navigateur — utilisez le bouton messagerie.';
+        };
 
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(latestSummaryText);
-          showCopied(true);
-          return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(latestSummaryText);
+            showCopied(true);
+            return;
+          }
+
+          const tempArea = document.createElement('textarea');
+          tempArea.value = latestSummaryText;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          showCopied(copied);
+        } catch {
+          showCopied(false);
         }
-
-        const tempArea = document.createElement('textarea');
-        tempArea.value = latestSummaryText;
-        tempArea.setAttribute('readonly', '');
-        tempArea.style.position = 'fixed';
-        tempArea.style.opacity = '0';
-        document.body.appendChild(tempArea);
-        tempArea.select();
-        const copied = document.execCommand('copy');
-        document.body.removeChild(tempArea);
-        showCopied(copied);
-      } catch {
-        showCopied(false);
-      }
-    });
+      });
+    }
   }
 })();
