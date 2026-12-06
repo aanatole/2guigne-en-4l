@@ -1,5 +1,5 @@
 /**
- * 2Guigné en 4L — Main Frontend Script (Multi-page)
+ * 2 Guigné en 4L — Main Frontend Script (Multi-page)
  * Zero-dependency vanilla ES6+ for GitHub Pages static hosting.
  */
 
@@ -7,7 +7,7 @@
   'use strict';
 
   // Personnalisation rapide : adresse email de l'équipage & date de départ (Février 2027)
-  const TEAM_EMAIL = 'contact@2guigne-en-4l.fr';
+  const TEAM_EMAIL = '4l@deguigne.fr';
   const DEPARTURE_ISO = '2027-02-18T11:00:00Z'; // 18 février 2027, 12h00 CET (Biarritz)
 
   // Signal CSS that JS is active (enables progressive scroll-reveal)
@@ -212,15 +212,15 @@
   if (zonePills.length > 0 || packCards.length > 0) {
     const ZONE_DESCRIPTIONS = {
       hayon:
-        '<strong>Zone Hayon / lunette arrière — Pack Supporteur (150 €) :</strong> Idéal pour les artisans, commerçants et soutiens locaux visibles dans le trafic et aux bivouacs.',
+        '<strong>Zone Hayon / lunette arrière — Pack Supporteur (250 €) :</strong> Idéal pour les artisans, commerçants et soutiens locaux visibles dans le trafic et aux bivouacs.',
       ailes:
-        '<strong>Zone Ailes avant ou arrière — Pack Bronze (400 €) :</strong> Encart 20 × 15 cm bien visible de profil sur toute la traversée France–Espagne–Maroc.',
+        '<strong>Zone Ailes avant ou arrière — Pack Bronze (500 €) :</strong> Encart 20 × 15 cm bien visible de profil sur toute la traversée France–Espagne–Maroc.',
       portieres:
-        '<strong>Zone Portières latérales — Pack Argent (800 €) :</strong> Grand format 35 × 25 cm des deux côtés de la 4L, parfait pour les photos d\'action sur la piste.',
+        '<strong>Zone Portières latérales — Pack Argent (1 000 €) :</strong> Grand format 35 × 25 cm des deux côtés de la 4L (hors plaques et numéros réservés à l\'organisation).',
       capot:
-        '<strong>Zone Capot moteur — Pack Or (1 500 €) :</strong> Visibilité premium sur le capot avant, la zone la plus photographiée du raid (départ, dunes et arrivée).',
+        '<strong>Zone Capot moteur — Pack Or (2 000 €) :</strong> Visibilité premium sur le capot avant, la zone la plus photographiée du raid (départ, dunes et arrivée).',
       principal:
-        '<strong>Flocage Principal — Partenaire Principal (2 500 €+) :</strong> Capot intégral, toit et portières aux couleurs de votre marque pour un impact maximal.'
+        '<strong>Flocage Principal — Partenaire Principal (3 500 €+) :</strong> Capot intégral, toit et portières aux couleurs de votre marque pour un impact maximal.'
     };
 
     const selectZone = (zoneKey) => {
@@ -252,7 +252,100 @@
   }
 
   /* ==========================================================================
-     7. FAQ Accordion (faq.html)
+     7. Photo Gallery Lightbox (galerie.html)
+     ========================================================================== */
+  const galleryTriggers = Array.from(document.querySelectorAll('[data-lightbox-index]'));
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxCounter = document.getElementById('lightbox-counter');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+
+  if (galleryTriggers.length > 0 && lightbox && lightboxImg) {
+    let currentIndex = 0;
+    let lastFocusedEl = null;
+
+    const items = galleryTriggers.map((trigger) => {
+      const img = trigger.querySelector('img');
+      return {
+        src: trigger.dataset.lightboxSrc || (img ? img.getAttribute('src') : ''),
+        alt: img ? img.getAttribute('alt') || '' : '',
+        title: trigger.dataset.lightboxTitle || '',
+        caption: trigger.dataset.lightboxCaption || ''
+      };
+    });
+
+    const renderLightboxItem = (index) => {
+      currentIndex = (index + items.length) % items.length;
+      const item = items[currentIndex];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+      if (lightboxCaption) {
+        lightboxCaption.innerHTML = item.title
+          ? `<strong>${item.title}</strong> — ${item.caption}`
+          : item.caption;
+      }
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${currentIndex + 1} / ${items.length}`;
+      }
+    };
+
+    const openLightbox = (index) => {
+      lastFocusedEl = document.activeElement;
+      renderLightboxItem(index);
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('no-scroll');
+      if (lightboxClose) lightboxClose.focus();
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('no-scroll');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    };
+
+    galleryTriggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => openLightbox(index));
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', closeLightbox);
+    }
+
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener('click', () => renderLightboxItem(currentIndex - 1));
+    }
+
+    if (lightboxNext) {
+      lightboxNext.addEventListener('click', () => renderLightboxItem(currentIndex + 1));
+    }
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (event.key === 'Escape') {
+        closeLightbox();
+      } else if (event.key === 'ArrowLeft') {
+        renderLightboxItem(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        renderLightboxItem(currentIndex + 1);
+      }
+    });
+  }
+
+  /* ==========================================================================
+     8. FAQ Accordion (faq.html)
      ========================================================================== */
   const faqItems = Array.from(document.querySelectorAll('.faq-item'));
 
@@ -278,7 +371,7 @@
   }
 
   /* ==========================================================================
-     8. Contact Form Pre-fill (?pack=...), Validation, Mailto & Copy (contact.html)
+     9. Contact Form Pre-fill (?pack=...), Validation, Mailto & Copy (contact.html)
      ========================================================================== */
   const contactForm = document.getElementById('contact-form');
   const packSelect = document.getElementById('pack');
@@ -287,7 +380,7 @@
   const copySummaryBtn = document.getElementById('copy-summary-btn');
   const copyStatus = document.getElementById('copy-status');
 
-  // Pre-select pack from URL query string (?pack=or, ?pack=argent, etc.)
+  // Pre-select pack from URL query string (?pack=or, ?pack=nature, etc.)
   if (packSelect) {
     const params = new URLSearchParams(window.location.search);
     const requestedPack = (params.get('pack') || '').trim().toLowerCase();
@@ -384,9 +477,9 @@
         return;
       }
 
-      const subject = `[2Guigné en 4L] ${packLabel} — ${company || name}`;
+      const subject = `[2 Guigné en 4L] ${packLabel} — ${company || name}`;
       const bodyLines = [
-        'Bonjour l\'équipage 2Guigné en 4L,',
+        'Bonjour l\'équipage 2 Guigné en 4L,',
         '',
         `Nom : ${name}`,
         company ? `Entreprise / Organisation : ${company}` : null,
