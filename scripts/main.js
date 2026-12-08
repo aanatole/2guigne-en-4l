@@ -320,9 +320,16 @@
       lightboxImg.src = item.src;
       lightboxImg.alt = item.alt;
       if (lightboxCaption) {
-        lightboxCaption.innerHTML = item.title
-          ? `<strong>${item.title}</strong> — ${item.caption}`
-          : item.caption;
+        if (item.title && item.caption) {
+          lightboxCaption.innerHTML = `<strong>${item.title}</strong> — ${item.caption}`;
+          lightboxCaption.hidden = false;
+        } else if (item.caption) {
+          lightboxCaption.textContent = item.caption;
+          lightboxCaption.hidden = false;
+        } else {
+          lightboxCaption.textContent = '';
+          lightboxCaption.hidden = true;
+        }
       }
       if (lightboxCounter) {
         lightboxCounter.textContent = `${currentIndex + 1} / ${items.length}`;

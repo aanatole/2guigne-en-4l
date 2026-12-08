@@ -241,9 +241,9 @@ dd {
 .edition-banner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5) var(--space-6);
-  margin-bottom: var(--space-8);
+  gap: var(--space-5);
+  padding: clamp(1.65rem, 3.2vw, 2.35rem);
+  margin-bottom: clamp(2.75rem, 5vw, 3.75rem);
   border-radius: var(--radius-lg);
   background:
     radial-gradient(circle at 92% 20%, rgba(245, 183, 39, 0.25), transparent 45%),
@@ -2240,11 +2240,15 @@ dd {
 
 /* Adventure Landscape Photos Strip
    ========================================================================== */
+#aventure.section {
+  padding-block: clamp(4rem, 7.5vw, 6.25rem);
+}
+
 .adventure-photos-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-5);
-  margin-top: var(--space-8);
+  gap: var(--space-6);
+  margin-top: clamp(3rem, 5.5vw, 4.25rem);
 }
 
 .adventure-photo-card {
@@ -2288,24 +2292,24 @@ dd {
 }
 
 .adventure-photo-card__caption {
-  padding: var(--space-4) var(--space-5);
+  padding: 0.9rem 1.2rem;
   font-size: var(--text-sm);
   color: var(--color-ink-body);
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .adventure-photo-card__caption strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   letter-spacing: 0.03em;
   color: var(--color-navy);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 
 .photo-credit {
   display: block;
-  margin-top: 0.45rem;
+  margin-top: 0.25rem;
   font-size: 0.72rem;
   font-weight: 500;
   color: var(--color-steel);
@@ -2502,6 +2506,8 @@ dd {
 }
 
 .gallery-card__media {
+  width: 100%;
+  flex: 1 0 auto;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: var(--color-surface);
@@ -2514,6 +2520,10 @@ dd {
   object-fit: cover;
   display: block;
   transition: transform 420ms var(--ease-out);
+}
+
+.gallery-card:not(:has(.gallery-card__caption)) {
+  background: var(--color-surface);
 }
 
 .gallery-card:hover .gallery-card__img {
