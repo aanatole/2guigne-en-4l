@@ -6,12 +6,49 @@
 (() => {
   'use strict';
 
-  // Personnalisation rapide : adresse email de l'équipage & date de départ (Février 2027)
+  // Personnalisation rapide : adresse email de l'équipage & date de départ (30ᵉ édition, Février 2027)
   const TEAM_EMAIL = '4l@deguigne.fr';
   const DEPARTURE_ISO = '2027-02-18T11:00:00Z'; // 18 février 2027, 12h00 CET (Biarritz)
 
   // Signal CSS that JS is active (enables progressive scroll-reveal)
   document.documentElement.classList.add('js-ready');
+
+  /* ==========================================================================
+     Shared Helpers
+     ========================================================================== */
+  const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+  const setFieldError = (inputId, errorId, message) => {
+    const input = document.getElementById(inputId);
+    const errorEl = document.getElementById(errorId);
+    const group = input ? input.closest('.form-group') : null;
+
+    if (group) group.classList.toggle('has-error', Boolean(message));
+    if (errorEl) errorEl.textContent = message || '';
+  };
+
+  const copyTextWithFallback = async (text) => {
+    if (!text) return false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      return copied;
+    } catch {
+      return false;
+    }
+  };
 
   /* ==========================================================================
      1. Sticky Header Scroll State & Mobile Navigation Drawer
@@ -118,7 +155,7 @@
         cdMinutes.textContent = '00';
         cdSeconds.textContent = '00';
         if (cdLabel) {
-          cdLabel.textContent = 'Le départ du 4L Trophy 2027 est lancé !';
+          cdLabel.textContent = 'Le départ de la 30ᵉ édition du 4L Trophy 2027 est lancé !';
         }
         return;
       }
@@ -166,7 +203,7 @@
   }
 
   /* ==========================================================================
-     5. Interactive 6-Stage Route Switcher (parcours.html)
+     5. Interactive 6-Stage Route Switcher (aventure.html)
      ========================================================================== */
   const stageTabs = Array.from(document.querySelectorAll('.stage-tab[data-stage]'));
   const stagePanels = Array.from(document.querySelectorAll('.stage-panel[data-stage-panel]'));
@@ -252,7 +289,7 @@
   }
 
   /* ==========================================================================
-     7. Photo Gallery Lightbox (galerie.html)
+     7. Photo Gallery Lightbox (equipage.html)
      ========================================================================== */
   const galleryTriggers = Array.from(document.querySelectorAll('[data-lightbox-index]'));
   const lightbox = document.getElementById('lightbox');
@@ -371,7 +408,96 @@
   }
 
   /* ==========================================================================
-     9. Contact Form Pre-fill (?pack=...), Validation, Mailto & Copy (contact.html)
+     9. Newsletter Subscription Form (newsletter.html)
+     ========================================================================== */
+  const newsletterForm = document.getElementById('newsletter-form');
+  const nlFeedback = document.getElementById('nl-feedback');
+  const nlMailtoLink = document.getElementById('nl-mailto-link');
+  const nlCopyBtn = document.getElementById('nl-copy-btn');
+  const nlCopyStatus = document.getElementById('nl-copy-status');
+
+  if (newsletterForm) {
+    let latestNewsletterSummary = '';
+
+    ['nl-name', 'nl-email'].forEach((id) => {
+      const field = document.getElementById(id);
+      if (!field) return;
+      field.addEventListener('input', () => {
+        setFieldError(id, `error-${id}`, '');
+      });
+    });
+
+    newsletterForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = (document.getElementById('nl-name')?.value || '').trim();
+      const email = (document.getElementById('nl-email')?.value || '').trim();
+      const profileSelect = document.getElementById('nl-profile');
+      const profile = profileSelect
+        ? profileSelect.options[profileSelect.selectedIndex]?.text || profileSelect.value
+        : 'Supporter';
+
+      let valid = true;
+
+      if (name.length < 2) {
+        setFieldError('nl-name', 'error-nl-name', 'Merci d\'indiquer votre prénom et nom.');
+        valid = false;
+      } else {
+        setFieldError('nl-name', 'error-nl-name', '');
+      }
+
+      if (!isValidEmail(email)) {
+        setFieldError('nl-email', 'error-nl-email', 'Merci de saisir une adresse email valide.');
+        valid = false;
+      } else {
+        setFieldError('nl-email', 'error-nl-email', '');
+      }
+
+      if (!valid) {
+        if (nlFeedback) nlFeedback.classList.remove('is-visible');
+        const firstInvalid = newsletterForm.querySelector('.has-error input');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const subject = `[2 Guigné en 4L] Inscription Newsletter — ${name}`;
+      latestNewsletterSummary = [
+        'Bonjour Anatole et Gustave,',
+        '',
+        'Je souhaite m\'inscrire à la newsletter de l\'équipage 2 Guigné en 4L pour suivre votre préparation et la 30ᵉ édition du 4L Trophy.',
+        '',
+        `Nom : ${name}`,
+        `Email : ${email}`,
+        `Profil : ${profile}`
+      ].join('\n');
+
+      if (nlMailtoLink) {
+        const href = `mailto:${TEAM_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(latestNewsletterSummary)}`;
+        nlMailtoLink.setAttribute('href', href);
+      }
+
+      if (nlCopyStatus) nlCopyStatus.textContent = '';
+
+      if (nlFeedback) {
+        nlFeedback.classList.add('is-visible');
+        nlFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    if (nlCopyBtn) {
+      nlCopyBtn.addEventListener('click', async () => {
+        const ok = await copyTextWithFallback(latestNewsletterSummary);
+        if (nlCopyStatus) {
+          nlCopyStatus.textContent = ok
+            ? 'Récapitulatif copié dans le presse-papiers !'
+            : 'Copie impossible sur ce navigateur — utilisez le bouton e-mail.';
+        }
+      });
+    }
+  }
+
+  /* ==========================================================================
+     10. Contact Form Pre-fill (?pack=...), Validation, Mailto & Copy (contact.html)
      ========================================================================== */
   const contactForm = document.getElementById('contact-form');
   const packSelect = document.getElementById('pack');
@@ -411,17 +537,6 @@
 
   if (contactForm) {
     let latestSummaryText = '';
-
-    const setFieldError = (inputId, errorId, message) => {
-      const input = document.getElementById(inputId);
-      const errorEl = document.getElementById(errorId);
-      const group = input ? input.closest('.form-group') : null;
-
-      if (group) group.classList.toggle('has-error', Boolean(message));
-      if (errorEl) errorEl.textContent = message || '';
-    };
-
-    const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
     ['contact-name', 'contact-email', 'contact-message'].forEach((id) => {
       const field = document.getElementById(id);
@@ -507,34 +622,11 @@
 
     if (copySummaryBtn) {
       copySummaryBtn.addEventListener('click', async () => {
-        if (!latestSummaryText) return;
-
-        const showCopied = (ok) => {
-          if (!copyStatus) return;
+        const ok = await copyTextWithFallback(latestSummaryText);
+        if (copyStatus) {
           copyStatus.textContent = ok
             ? 'Récapitulatif copié dans le presse-papiers !'
             : 'Copie impossible sur ce navigateur — utilisez le bouton messagerie.';
-        };
-
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(latestSummaryText);
-            showCopied(true);
-            return;
-          }
-
-          const tempArea = document.createElement('textarea');
-          tempArea.value = latestSummaryText;
-          tempArea.setAttribute('readonly', '');
-          tempArea.style.position = 'fixed';
-          tempArea.style.opacity = '0';
-          document.body.appendChild(tempArea);
-          tempArea.select();
-          const copied = document.execCommand('copy');
-          document.body.removeChild(tempArea);
-          showCopied(copied);
-        } catch {
-          showCopied(false);
         }
       });
     }

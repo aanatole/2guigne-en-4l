@@ -231,6 +231,54 @@ dd {
   color: #8A5E00;
 }
 
+.badge--edition {
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+  color: var(--color-gold-light);
+  border: 1.5px solid var(--color-gold);
+  box-shadow: 0 4px 14px rgba(14, 36, 71, 0.16);
+}
+
+.edition-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  margin-bottom: var(--space-8);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 92% 20%, rgba(245, 183, 39, 0.25), transparent 45%),
+    linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+  color: var(--color-white);
+  border: 1.5px solid rgba(245, 183, 39, 0.55);
+  box-shadow: var(--shadow-md);
+}
+
+.edition-banner__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.edition-banner__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  letter-spacing: 0.03em;
+  color: var(--color-gold);
+}
+
+.edition-banner__text {
+  color: var(--color-ink-on-dark-muted);
+  font-size: var(--text-sm);
+  max-width: 66ch;
+}
+
+.edition-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -2190,6 +2238,218 @@ dd {
   border-color: var(--color-white);
 }
 
+/* Adventure Landscape Photos Strip
+   ========================================================================== */
+.adventure-photos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.adventure-photo-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.adventure-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-gold-dark);
+}
+
+.adventure-photo-card__media {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--color-surface);
+}
+
+.adventure-photo-card__img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms var(--ease-out);
+}
+
+.adventure-photo-card:hover .adventure-photo-card__img {
+  transform: scale(1.04);
+}
+
+.adventure-photo-card__caption {
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-ink-body);
+  line-height: 1.45;
+}
+
+.adventure-photo-card__caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  color: var(--color-navy);
+  margin-bottom: 0.2rem;
+}
+
+/* Media Coverage for Sponsors
+   ========================================================================== */
+.media-coverage-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.media-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: var(--space-6);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-top: 4px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.media-stat-card:nth-child(2) {
+  border-top-color: var(--color-red);
+}
+
+.media-stat-card:nth-child(3) {
+  border-top-color: var(--color-navy);
+}
+
+.media-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.media-stat-card__value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.65rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--color-red);
+}
+
+.media-stat-card__label {
+  font-weight: 800;
+  font-size: var(--text-base);
+  color: var(--color-navy);
+}
+
+.media-stat-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  line-height: var(--leading-normal);
+}
+
+/* Newsletter Page Layout
+   ========================================================================== */
+.newsletter-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.newsletter-perks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.newsletter-perks h2,
+.newsletter-perks h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.03em;
+}
+
+.newsletter-perks__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.newsletter-perks__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.newsletter-perks__item:nth-child(2) {
+  border-left-color: var(--color-red);
+}
+
+.newsletter-perks__item:nth-child(3) {
+  border-left-color: var(--color-navy);
+}
+
+.newsletter-perks__icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.newsletter-perks__item strong {
+  display: block;
+  color: var(--color-navy);
+  font-size: var(--text-base);
+  margin-bottom: 0.2rem;
+}
+
+.newsletter-perks__item p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.newsletter-card {
+  min-width: 0;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-top: 4px solid var(--color-red);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-md);
+}
+
+.newsletter-card h2,
+.newsletter-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-2);
+}
+
+.newsletter-card__intro {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-5);
+}
+
 /* Gallery Grid & Lightbox Modal
    ========================================================================== */
 .gallery-grid {
@@ -2416,7 +2676,8 @@ dd {
    ========================================================================== */
 @media (min-width: 640px) {
   .home-nav-grid,
-  .gallery-grid {
+  .gallery-grid,
+  .media-coverage-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .stage-tabs {
@@ -2466,8 +2727,15 @@ dd {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .contact-grid {
+  .contact-grid,
+  .newsletter-layout {
     grid-template-columns: 0.92fr 1.08fr;
+  }
+
+  .edition-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .footer-grid {
@@ -2506,7 +2774,12 @@ dd {
 
   .packs-grid,
   .home-nav-grid,
-  .gallery-grid {
+  .gallery-grid,
+  .adventure-photos-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .media-coverage-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

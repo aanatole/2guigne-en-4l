@@ -1,6 +1,6 @@
-# 2 Guigné en 4L — Site officiel 4L Trophy
+# 2 Guigné en 4L — Site officiel 4L Trophy (30ᵉ édition)
 
-Site vitrine statique de l'équipage **2 Guigné en 4L** (Anatole & Gustave de Guigné, étudiants à l'ENSAM en Gironde), engagé dans le **4L Trophy** à bord d'une **Renault 4L TL de 1983 (boîte 5 vitesses)** : un rallye-raid étudiant et solidaire de ~6 000 km de Biarritz jusqu'au désert marocain (Merzouga & Marrakech), en soutien aux associations **Enfants du Désert** et **Croix-Rouge française**.
+Site vitrine statique de l'équipage **2 Guigné en 4L** (Anatole & Gustave de Guigné, étudiants à l'ENSAM en Gironde, portés par une **association loi 1901**), engagé dans la **30ᵉ édition du 4L Trophy (février 2027)** à bord d'une **Renault 4L TL de 1983 (boîte 5 vitesses)** : un rallye-raid étudiant et solidaire de ~6 000 km de Biarritz jusqu'au désert marocain (Merzouga & Marrakech), en soutien aux associations **Enfants du Désert** et **Croix-Rouge française**.
 
 Conçu en **HTML5, CSS3 et JavaScript vanilla** (zéro dépendance, zéro étape de build), le site est prêt à être hébergé gratuitement sur **GitHub Pages**.
 
@@ -10,13 +10,12 @@ Conçu en **HTML5, CSS3 et JavaScript vanilla** (zéro dépendance, zéro étape
 
 ```text
 .
-├── index.html                   # Accueil (hero, compte à rebours, chiffres clés, accès rapide aux rubriques)
-├── aventure.html                # L'Aventure 4L Trophy
-├── equipage.html                # L'Équipage (Anatole & Gustave de Guigné, ENSAM) & Notre Renault 4L TL 1983
-├── parcours.html                # Le Parcours interactif en 6 étapes & carte illustrée
+├── index.html                   # Accueil (hero 30ᵉ édition, compte à rebours, chiffres clés, accès aux rubriques)
+├── aventure.html                # L'Aventure 4L Trophy (30ᵉ édition, photos désert, retombées médias, parcours en 6 étapes)
+├── equipage.html                # L'Équipage (Anatole & Gustave de Guigné, ENSAM), Renault 4L TL 1983, galerie photos & sponsors actifs
 ├── solidarite.html              # Mission solidaire (Enfants du Désert & Croix-Rouge française)
 ├── sponsoring.html              # Budget, zones de la 4L (dont zones réservées orga), packs sponsors & partenariat nature
-├── galerie.html                 # Galerie photos de la 4L avec lightbox interactive
+├── newsletter.html              # Inscription à la newsletter (préparation, sponsors, carnet de bord)
 ├── faq.html                     # Questions fréquentes (accordéon)
 ├── contact.html                 # Contact & formulaire de soutien (pré-remplissage ?pack=...)
 ├── 404.html                     # Page d'erreur 404 personnalisée
@@ -26,20 +25,23 @@ Conçu en **HTML5, CSS3 et JavaScript vanilla** (zéro dépendance, zéro étape
 │   ├── route-map.svg            # Carte illustrée du parcours France → Espagne → Maroc
 │   ├── renault-4l-zones.svg     # Schéma des zones de sponsoring sur la Renault 4L
 │   └── photos/
-│       └── photo-1.jpg..5.jpg   # Photos optimisées pour le web de la Renault 4L TL
+│       ├── photo-1.jpg..5.jpg   # Photos réelles optimisées de la Renault 4L TL (affichées sur equipage.html)
+│       ├── aventure-dunes.jpg   # Paysage dunes de Merzouga (affiché sur aventure.html)
+│       ├── aventure-pistes.jpg  # Paysage pistes de l'Atlas & palmeraie (affiché sur aventure.html)
+│       └── aventure-bivouac.jpg # Ambiance bivouac dans le désert marocain (affiché sur aventure.html)
 ├── styles/
 │   ├── tokens.css               # Palette de couleurs, typographies et variables CSS
 │   ├── main.css                 # Mise en page responsive desktop & mobile
 │   └── animations.css           # Transitions et animations au défilement
 ├── scripts/
-│   └── main.js                  # Compte à rebours, menu mobile, parcours, packs sponsors, galerie lightbox, FAQ, formulaire
+│   └── main.js                  # Compte à rebours, menu mobile, parcours, packs sponsors, lightbox, newsletter, FAQ, formulaire
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml           # Workflow GitHub Actions de déploiement automatique sur GitHub Pages
 └── README.md
 ```
 
-> Les photos originales haute résolution (`.HEIC`) placées dans `Photos/` sont ignorées par Git (`.gitignore`) ; seules les versions web optimisées dans `assets/photos/` sont publiées sur GitHub Pages.
+> Les photos originales haute résolution (`.HEIC`) placées dans `/Photos/` sont ignorées par Git (`.gitignore`) ; seules les versions web optimisées dans `assets/photos/` sont publiées sur GitHub Pages.
 
 ---
 
@@ -47,23 +49,20 @@ Conçu en **HTML5, CSS3 et JavaScript vanilla** (zéro dépendance, zéro étape
 
 Toutes les modifications se font directement dans les fichiers statiques, sans compilation :
 
-1. **Présentation de l'équipage et de la 4L**
-   - Ouvrez `equipage.html` pour ajuster la présentation d'Anatole & Gustave de Guigné ou l'avancement de la préparation de la Renault 4L TL 1983.
+1. **Présentation de l'équipage, photos de la 4L et sponsors actifs**
+   - Ouvrez `equipage.html` pour ajuster la présentation d'Anatole & Gustave de Guigné, l'avancement de la préparation de la Renault 4L TL 1983 ou ajouter des photos dans `assets/photos/` (avec des **chemins relatifs** `./assets/photos/...`).
+   - La section `#partenaires` (« Sponsors actifs ») sur `equipage.html` est temporairement masquée via l'attribut HTML `hidden` : retirez simplement `hidden` dès l'arrivée de vos premiers sponsors.
 
-2. **Ajouter des photos à la galerie**
-   - Convertissez vos photos en `.jpg` ou `.webp` optimisés (max ~1600 px, idéalement < 300 Ko) dans `assets/photos/`.
-   - Ajoutez une carte dans `galerie.html` avec un **chemin relatif** (`./assets/photos/...`) afin que le site fonctionne aussi bien sur `https://<utilisateur>.github.io/<depot>/` que sur un nom de domaine personnalisé.
-
-3. **Contact et réseaux sociaux**
+2. **Contact, newsletter et réseaux sociaux**
    - Coordonnées actuelles : **4l@deguigne.fr** et Instagram **[@2_guigne_en_4l](https://www.instagram.com/2_guigne_en_4l/)** (Gironde).
-   - Pour les modifier, mettez à jour `contact.html`, les pieds de page (`<footer>`) des pages HTML et la cible `mailto:` dans `scripts/main.js`.
+   - Le projet est porté par une **association loi 1901** (sponsoring de visibilité ; pas de garantie de déduction fiscale / reçu fiscal sur les dons à ce stade).
+   - Pour modifier les coordonnées, mettez à jour `contact.html`, `newsletter.html`, les pieds de page (`<footer>`) et la cible `mailto:` dans `scripts/main.js`.
 
-4. **Budget, packs sponsoring et partenaires**
+3. **Budget et packs sponsoring**
    - Mettez à jour les montants collectés et les paliers dans `sponsoring.html`.
-   - La section `#partenaires` (« Nos Partenaires ») est temporairement masquée via l'attribut HTML `hidden` : retirez simplement `hidden` dès que vos premiers sponsors souhaitent apparaître sur le site.
 
-5. **Date du compte à rebours**
-   - Modifiez la date cible du départ du 4L Trophy dans `scripts/main.js`.
+4. **Date du compte à rebours**
+   - Modifiez la date cible du départ de la 30ᵉ édition du 4L Trophy dans `scripts/main.js`.
 
 ---
 
