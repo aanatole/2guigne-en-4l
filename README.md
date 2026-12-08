@@ -26,9 +26,7 @@ Conçu en **HTML5, CSS3 et JavaScript vanilla** (zéro dépendance, zéro étape
 │   ├── renault-4l-zones.svg     # Schéma des zones de sponsoring sur la Renault 4L
 │   └── photos/
 │       ├── photo-1.jpg..5.jpg   # Photos réelles optimisées de la Renault 4L TL (affichées sur equipage.html)
-│       ├── aventure-dunes.jpg   # Paysage dunes de Merzouga (affiché sur aventure.html)
-│       ├── aventure-pistes.jpg  # Paysage pistes de l'Atlas & palmeraie (affiché sur aventure.html)
-│       └── aventure-bivouac.jpg # Ambiance bivouac dans le désert marocain (affiché sur aventure.html)
+│       └── course-4l-1.jpg..3.jpg # Photos réelles du 4L Trophy sous licence CC (Wikimedia Commons, affichées sur aventure.html)
 ├── styles/
 │   ├── tokens.css               # Palette de couleurs, typographies et variables CSS
 │   ├── main.css                 # Mise en page responsive desktop & mobile

@@ -2303,6 +2303,24 @@ dd {
   margin-bottom: 0.2rem;
 }
 
+.photo-credit {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-steel);
+  line-height: 1.35;
+}
+
+.photo-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.photo-credit a:hover {
+  color: var(--color-navy);
+}
+
 /* Media Coverage for Sponsors
    ========================================================================== */
 .media-coverage-grid {
