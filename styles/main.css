@@ -241,10 +241,10 @@ dd {
 .edition-banner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  padding: clamp(1.65rem, 3.2vw, 2.35rem);
-  margin-bottom: clamp(2.75rem, 5vw, 3.75rem);
-  border-radius: var(--radius-lg);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding: clamp(2.25rem, 4.5vw, 3.25rem) clamp(1.75rem, 4.5vw, 3.5rem);
+  margin-bottom: clamp(3rem, 5.5vw, 4.25rem);
+  border-radius: var(--radius-xl);
   background:
     radial-gradient(circle at 92% 20%, rgba(245, 183, 39, 0.25), transparent 45%),
     linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
@@ -256,20 +256,28 @@ dd {
 .edition-banner__content {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.edition-banner .badge--edition {
+  align-self: flex-start;
+  width: fit-content;
 }
 
 .edition-banner__title {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.08;
   letter-spacing: 0.03em;
   color: var(--color-gold);
 }
 
 .edition-banner__text {
   color: var(--color-ink-on-dark-muted);
-  font-size: var(--text-sm);
-  max-width: 66ch;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  max-width: 52ch;
 }
 
 .edition-banner__actions {
@@ -277,6 +285,28 @@ dd {
   flex-wrap: wrap;
   gap: var(--space-3);
   flex-shrink: 0;
+  max-width: 100%;
+}
+
+.edition-banner .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .edition-banner {
+    padding: 1.85rem 1.35rem;
+  }
+
+  .edition-banner__actions {
+    width: 100%;
+  }
+
+  .edition-banner .btn {
+    width: 100%;
+    padding: 0.85rem 1.2rem;
+  }
 }
 
 /* Buttons */
