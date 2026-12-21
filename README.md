@@ -1,6 +1,6 @@
 # 2 Guigné en 4L — Site officiel 4L Trophy (30ᵉ édition)
 
-Site vitrine statique de l'équipage **2 Guigné en 4L** (Anatole & Gustave de Guigné, étudiants à l'ENSAM en Gironde, portés par une **association loi 1901**), engagé dans la **30ᵉ édition du 4L Trophy (février 2027)** à bord d'une **Renault 4L TL de 1983 (boîte 5 vitesses)** : un rallye-raid étudiant et solidaire de ~6 000 km de Biarritz jusqu'au désert marocain (Merzouga & Marrakech), en soutien aux associations **Enfants du Désert** et **Croix-Rouge française**.
+Site vitrine statique de l'équipage **2 Guigné en 4L** (Gustave & Anatole de Guigné, Gadz'Arts à l'ENSAM en Gironde, portés par une **association loi 1901**), engagé dans la **30ᵉ édition du 4L Trophy (février 2027)** à bord d'une **Renault 4L TL de 1983 (boîte 5 vitesses)** : un rallye-raid étudiant et solidaire de ~6 000 km de Biarritz jusqu'au désert marocain (Merzouga & Marrakech), en soutien aux associations **Enfants du Désert** et **Croix-Rouge française**.
 
 Conçu en **HTML5, CSS3 et JavaScript vanilla** (zéro dépendance, zéro étape de build), le site est prêt à être hébergé gratuitement sur **GitHub Pages**.
 
